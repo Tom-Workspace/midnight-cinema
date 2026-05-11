@@ -1,0 +1,48 @@
+body {
+  min-height: 200vh;
+  
+}
+
+main {
+    padding: 20px;
+}
+
+main h1{
+
+    color: white;
+    font-size: 35px;
+    margin-bottom: 30px;
+    border-left: 5px solid crimson;
+    padding-left: 15px;
+}
+
+.media-grid{
+
+    display: grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap: 25px;
+
+    margin-bottom: 60px;
+}
+
+.media-card:hover{
+
+    transform: translateY(-8px);
+    box-shadow: 0 0 18px  crimson;
+}
+
+.media-card-content h3{
+
+    color: white;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.media-card-content p{
+
+    color: gold;
+    font-size: 15px;
+}

@@ -1,0 +1,83 @@
+:root {
+  --clr-bg-900: #060b14;
+  --clr-bg-850: #0b1323;
+  --clr-surface-800: #111d33;
+  --clr-surface-700: #1a2b47;
+  --clr-primary-500: #f4473a;
+  --clr-primary-400: #ff7a3d;
+  --clr-accent-500: #15c9b7;
+  --clr-accent-400: #52f6d3;
+  --clr-text-100: #f5f8ff;
+  --clr-text-300: #a8b5d1;
+  --clr-border-500: rgba(255, 255, 255, 0.16);
+  --shadow-soft: 0 18px 45px rgba(2, 8, 20, 0.45);
+  --shadow-hard: 0 30px 70px rgba(2, 7, 18, 0.62);
+  --radius-xl: 28px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --max-width: 1200px;
+  --nav-height: 76px;
+  --space-section: clamp(2.2rem, 3vw + 1rem, 4.2rem);
+  --transition-base: 220ms ease;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth !important;
+}
+
+html,
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body.is-search-active {
+  overflow: hidden;
+}
+
+body.is-search-active .allContent
+{
+  display: none;
+}
+
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Geneva, sans-serif;
+  color: var(--clr-text-100);
+  background-color: var(--clr-bg-900);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(82, 246, 211, 0.14), transparent 38%),
+    radial-gradient(circle at 85% 0%, rgba(244, 71, 58, 0.2), transparent 42%),
+    linear-gradient(140deg, var(--clr-bg-900), var(--clr-bg-850) 50%, #111b30);
+  line-height: 1.55;
+}
+
+ul,
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+input {
+    outline: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}

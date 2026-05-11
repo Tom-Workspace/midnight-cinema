@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MIDNIGHT CINEMA | Details</title>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/pages/details.css">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="site-nav container" data-site-nav>
+            <a class="brand" href="./home.html" aria-label="MIDNIGHT CINEMA | Home">
+                <span class="brand-mark"><img src="./assets/icons/navlogo.png" alt="MC"></span>                
+                <span class="brand-text"><strong>MIDNIGHT</strong> CINEMA</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" data-menu-toggle>
+                <span></span><span></span><span></span><span class="sr-only"></span>
+            </button>
+            <ul class="nav-links" id="primary-menu">
+                <li><a href="./home.html" data-nav-link>Home</a></li>
+                <li><a href="./movies.html" data-nav-link>Movies</a></li>
+                <li><a href="./series.html" data-nav-link>Series</a></li>
+                <li><a href="./trending.html" data-nav-link>Trending</a></li>
+                <li><a href="./ByGenre.html" data-nav-link>Genres</a></li>
+            </ul>
+            <label class="nav-search" for="global-search">
+                <span class="search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z" /></svg>
+                </span>
+                <input id="global-search" data-global-search type="search" placeholder="Search Movies or Series" autocomplete="off">
+            </label>
+        </nav>
+    </header>
+
+    <main>
+      
+      <section class="details-hero">
+        <div id="hero-bg" class="hero-bg"></div>
+        <div class="hero-gradient"></div>
+        
+        <div class="container details-hero-content">
+          <div class="details-poster-wrap">
+            <img id="poster" src="./assets/images/posters/poster-fallback.svg" alt="Poster" />
+          </div>
+          
+          <div class="details-main-info">
+            <h1 id="title" class="details-title">...</h1>
+            <p id="tagline" class="details-tagline"></p>
+            
+            <div class="details-meta-row">
+              <div class="meta-rating" title="IMDb Rating">
+                <span style="font-weight:900; font-size: 1rem; margin-right: 0.3rem;">IMDb</span> <span class="star">★</span><span id="rating"> - </span>
+              </div>
+              <span class="meta-dot"></span>
+              <span id="year" class="meta-item"></span>
+              <span class="meta-dot"></span>
+              <span id="runtime" class="meta-item"></span>
+              <span class="meta-dot"></span>
+              <span id="type" class="meta-item" style="color:#bbb; border: 1px solid #555; padding: 0.1rem 0.5rem; border-radius: 4px; font-size: 0.9rem;"></span>
+            </div>
+
+            <div id="genres" class="meta-genres"></div>
+
+            <div class="details-actions">
+              <button id="watch-btn" class="btn-primary">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                Play Now
+              </button>
+              <button id="trailer-btn" class="btn-secondary">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-3v6H5V6h2v6l5-3 5 3v-6h2v11h-2v-6l-5 3z" opacity=".3"/><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM8 15V9l7 3z"/></svg>
+                Watch Trailer
+              </button>
+            </div>
+
+            <div class="details-overview">
+              <h3>Overview</h3>
+              <p id="overview"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      
+      <div class="content-wrapper">
+        
+        <section class="content-section container">
+          <h2 class="section-title">Top Cast</h2>
+          <div class="cast-wrapper">
+            <div id="cast-grid" class="cast-grid">
+              
+            </div>
+          </div>
+        </section>
+
+        
+        <section class="content-section container">
+          <h2 class="section-title">Information</h2>
+          <div id="extra-info" class="info-grid">
+            
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <section class="search-overlay" id="search-overlay" aria-label="Global search results" hidden>
+        <div class="search-overlay-shell container">
+            <header class="search-overlay-head">
+              <h2 class="search-overlay-title">Search</h2>
+              <button class="search-clear-btn" id="search-clear-btn" type="button" aria-label="Clear search">Clear</button>
+            </header>
+            <div class="search-overlay-controls">
+              <div class="search-filter-group">
+                <label class="search-filter-label" for="search-type">Type</label>
+                <select id="search-type" class="search-filter-select" aria-label="Search type">
+                  <option value="all" selected>All</option>
+                  <option value="movie">Movies</option>
+                  <option value="serie">Series</option>
+                </select>
+                <label class="search-filter-toggle" for="search-anime">
+                  <input id="search-anime" type="checkbox">
+                  <span>Include anime</span>
+                </label>
+              </div>
+              <div class="search-pagination">
+                <button class="search-page-btn" id="search-prev" type="button">Prev</button>
+                <span class="search-page-info" id="search-page-info">Page 1 of 1</span>
+                <button class="search-page-btn" id="search-next" type="button">Next</button>
+              </div>
+            </div>
+            <div class="search-results-grid" id="search-results-grid"></div>
+            <p class="search-results-meta" id="search-results-meta">Type to search the full library</p>
+        </div>
+    </section>
+
+    <script type="module" src="./js/pages/details.js"></script>
+</body>
+</html>

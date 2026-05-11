@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIDNIGHT CINEMA | Trending</title>
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <link rel="stylesheet" href="./css/pages/trending.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="site-nav container" data-site-nav>
+            <a class="brand" href="./home.html" aria-label="MIDNIGHT CINEMA | Home">
+                <span class="brand-mark">
+                    <img src="./assets/icons/navlogo.png" alt="MC">
+                </span>                
+                <span class="brand-text">
+                    <strong>MIDNIGHT</strong>
+                    CINEMA</span>
+            </a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu"
+                data-menu-toggle>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span class="sr-only"></span>
+            </button>
+            <ul class="nav-links" id="primary-menu">
+                <li><a href="./home.html" data-nav-link>Home</a></li>
+                <li><a href="./movies.html" data-nav-link>Movies</a></li>
+                <li><a href="./series.html" data-nav-link>Series</a></li>
+                <li><a href="./trending.html" data-nav-link>Trending</a></li>
+                <li><a href="./ByGenre.html" data-nav-link>Genres</a></li>
+            </ul>
+            <label class="nav-search" for="global-search">
+                <span class="search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3">
+                        <path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z" />
+                    </svg>
+                </span>
+                <input id="global-search" data-global-search type="search" placeholder="Search Movies or Series" autocomplete="off">
+            </label>
+        </nav>
+    </header>
+
+    <main>
+
+        <div class="allContent">
+
+
+            <section class="top-rated-section container">
+                <div class="section-header">
+                    <h2 class="section-title">Trending Now</h2>
+                    <div id="trending-now-grid" class="media-grid">
+                        <p class="loading-text">Loading...</p>
+                    </div>
+                </div>
+            </section>
+    
+            <section class="top-rated-section container">
+                <div class="section-header">
+                    <h2 class="section-title">Top Rated Trending</h2>
+                    <div id="top-trending-grid" class="media-grid">
+                        <p class="loading-text">Loading...</p>
+                    </div>
+                </div>
+            </section>
+    
+            <section class="top-rated-section container">
+                <div class="section-header">
+                    <h2 class="section-title">Most Watched Today</h2>
+                    <div id="most-watched-grid" class="media-grid">
+                        <p class="loading-text">Loading...</p>
+                    </div>
+                </div>
+            </section>
+            <section class="top-rated-section container">
+                <div class="section-header">
+                    <h2 class="section-title">Top Rated Movies</h2>
+    
+                    <div id="top-movies-grid" class="media-grid">
+                        <p class="loading-text">Loading movies...</p>
+                    </div>
+                </div>
+            </section>
+    
+            <section class="top-rated-section container">
+                <div class="section-header">
+                    <h2 class="section-title">Top Rated Series</h2>
+    
+                    <div id="top-series-grid" class="media-grid">
+                        <p class="loading-text">Loading series...</p>
+                    </div>
+                </div>
+            </section>
+            
+        </div>
+
+
+        
+    </main>
+
+
+    
+    <section class="search-overlay" id="search-overlay" aria-label="Global search results" hidden>
+        <div class="search-overlay-shell container">
+                <header class="search-overlay-head">
+                    <h2 class="search-overlay-title">Search</h2>
+                    <button class="search-clear-btn" id="search-clear-btn" type="button" aria-label="Clear search">Clear</button>
+                </header>
+                <div class="search-overlay-controls">
+                    <div class="search-filter-group">
+                        <label class="search-filter-label" for="search-type">Type</label>
+                        <select id="search-type" class="search-filter-select" aria-label="Search type">
+                            <option value="all" selected>All</option>
+                            <option value="movie">Movies</option>
+                            <option value="serie">Series</option>
+                        </select>
+                        <label class="search-filter-toggle" for="search-anime">
+                            <input id="search-anime" type="checkbox">
+                            <span>Include anime</span>
+                        </label>
+                    </div>
+                    <div class="search-pagination">
+                        <button class="search-page-btn" id="search-prev" type="button">Prev</button>
+                        <span class="search-page-info" id="search-page-info">Page 1 of 1</span>
+                        <button class="search-page-btn" id="search-next" type="button">Next</button>
+                    </div>
+                </div>
+                <div class="search-results-grid" id="search-results-grid"></div>
+                <p class="search-results-meta" id="search-results-meta">Type to search the full library</p>
+        </div>
+    </section>
+    <footer class="site-footer" aria-label="Site footer">
+        <div class="site-footer__inner container">
+            <div class="site-footer__brand">
+                <a class="site-footer__logo" href="./home.html" aria-label="MIDNIGHT CINEMA | Home">
+                    <span class="site-footer__logo-mark">MC</span>
+                    <span class="site-footer__logo-text">
+                        <strong>MIDNIGHT</strong>
+                        CINEMA
+                    </span>
+                </a>
+                <p class="site-footer__copy">
+                    Midnight Cinema is a cinematic browsing space for movies and series, built for quick discovery,
+                    clean navigation, and a focused viewing experience.
+                </p>
+                <div class="site-footer__badges">
+                    <span>Movies</span>
+                    <span>Series</span>
+                    <span>Watchlist</span>
+                </div>
+                <div class="site-footer__socials" aria-label="Social links">
+                    <a class="site-footer__social" href="https://github.com" target="_blank" rel="noreferrer noopener"
+                        aria-label="GitHub">
+                        <img src="./assets/icons/github.svg" alt="" aria-hidden="true">
+                    </a>
+                    <a class="site-footer__social" href="https://linkedin.com" target="_blank" rel="noreferrer noopener"
+                        aria-label="LinkedIn">
+                        <img src="./assets/icons/linkedin.svg" alt="" aria-hidden="true">
+                    </a>
+                    <a class="site-footer__social" href="https://instagram.com" target="_blank"
+                        rel="noreferrer noopener" aria-label="Instagram">
+                        <img src="./assets/icons/instagram.svg" alt="" aria-hidden="true">
+                    </a>
+                    <a class="site-footer__social" href="https://facebook.com" target="_blank" rel="noreferrer noopener"
+                        aria-label="Facebook">
+                        <img src="./assets/icons/facebook.svg" alt="" aria-hidden="true">
+                    </a>
+                </div>
+            </div>
+
+            <nav class="site-footer__links" aria-label="Footer navigation">
+                <h2 class="site-footer__title">Quick Links</h2>
+                <ul class="site-footer__nav-list">
+                    <li><a href="./home.html">Home</a></li>
+                    <li><a href="./movies.html">Movies</a></li>
+                    <li><a href="./series.html">Series</a></li>
+                    <li><a href="./trending.html">Trending</a></li>
+                    <li><a href="./ByGenre.html">Genres</a></li>
+                </ul>
+            </nav>
+
+            <div class="site-footer__contact">
+                <h2 class="site-footer__title">Contact Us</h2>
+                <form class="site-footer__form" action="#">
+                    <label>
+                        <span>Name</span>
+                        <input type="text" name="name" placeholder="Your name">
+                    </label>
+
+                    <label>
+                        <span>Email</span>
+                        <input type="email" name="email" placeholder="you@example.com">
+                    </label>
+                    <label>
+                        <span>Message</span>
+                        <textarea name="message" rows="4" placeholder="Write your message..."></textarea>
+                    </label>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="site-footer__bottom container">
+            <div class="site-footer__team-block">
+                <div class="site-footer__team-heading">
+                    <h2 class="site-footer__title">Team</h2>
+
+                </div>
+                <div class="site-footer__team-grid" aria-label="Project team members">
+                    <article class="site-footer__member-card">
+                        <span class="site-footer__member-avatar">A</span>
+                        <div>
+                            <strong class="site-footer__member-name">Ahmed</strong>
+                            <p class="site-footer__member-role">Full-Stack / Data / Structure</p>
+                        </div>
+                    </article>
+                    <article class="site-footer__member-card">
+                        <span class="site-footer__member-avatar">H</span>
+                        <div>
+                            <strong class="site-footer__member-name">Haneen</strong>
+                            <p class="site-footer__member-role">Frontend / Styling</p>
+                        </div>
+                    </article>
+                    <article class="site-footer__member-card">
+                        <span class="site-footer__member-avatar">M</span>
+                        <div>
+                            <strong class="site-footer__member-name">Mahmoud</strong>
+                            <p class="site-footer__member-role">Frontend / Styling</p>
+                        </div>
+                    </article>
+                    <article class="site-footer__member-card">
+                        <span class="site-footer__member-avatar">M</span>
+                        <div>
+                            <strong class="site-footer__member-name">Mayar</strong>
+                            <p class="site-footer__member-role">Frontend / Styling</p>
+                        </div>
+                    </article>
+                    <article class="site-footer__member-card">
+                        <span class="site-footer__member-avatar">H</span>
+                        <div>
+                            <strong class="site-footer__member-name">Hana</strong>
+                            <p class="site-footer__member-role">Frontend / Styling</p>
+                        </div>
+                    </article>
+                    <article class="site-footer__member-card">
+                        <span class="site-footer__member-avatar">M</span>
+                        <div>
+                            <strong class="site-footer__member-name">Malak</strong>
+                            <p class="site-footer__member-role">Frontend / Styling</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+    <script type="module" src="./js/pages/trending.js"></script>
+    <script type="module" src="./js/components/nav.js"></script>
+
+</body>
+
+</html>
